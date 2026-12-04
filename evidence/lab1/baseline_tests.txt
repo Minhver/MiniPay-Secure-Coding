@@ -1,0 +1,27 @@
+MINIPAY - LAB 1
+BASELINE TEST RESULTS - VERSION V0
+
+1. Test environment
+Project: MiniPay
+Command: mvn -q test
+Test framework: Maven / JUnit
+
+2. Test summary
+Total tests: 53
+Passed: 9
+Failures: 42
+Errors: 2
+Skipped: 0
+
+3. Observed test issues
+- Lab3InputTest: audit log and input validation issues.
+- Lab4InjectionH2Test: SQL injection-related test error.
+- Lab8PropertyTest: money conservation and control character issues.
+- WebCookieTest: cookie security attributes.
+- WebSecurityTest: CSRF, access control and security headers.
+
+4. Conclusion
+The initial MiniPay baseline contains multiple failing
+security tests. No vulnerabilities were fixed during Lab 1.
+These results will be used as the initial measurement
+for comparison in subsequent labs.
