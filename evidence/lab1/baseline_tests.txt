@@ -1,27 +1,36 @@
-MINIPAY - LAB 1
-BASELINE TEST RESULTS - VERSION V0
+﻿LAB 1 - BASELINE V0
+==============================
 
-1. Test environment
-Project: MiniPay
-Command: mvn -q test
-Test framework: Maven / JUnit
+Thoi diem ghi nhan: 2026-12-04 11:57:10
+Phien ban: v0
+Cong cu: Maven
+Lenh: mvn -B test
 
-2. Test summary
+KET QUA TONG QUAN
+------------------------------
 Total tests: 53
 Passed: 9
 Failures: 42
 Errors: 2
 Skipped: 0
+Build: FAILURE
 
-3. Observed test issues
-- Lab3InputTest: audit log and input validation issues.
-- Lab4InjectionH2Test: SQL injection-related test error.
-- Lab8PropertyTest: money conservation and control character issues.
-- WebCookieTest: cookie security attributes.
-- WebSecurityTest: CSRF, access control and security headers.
+CHI TIET THEO TEST CLASS
+------------------------------
+ArchitectureRulesTest: 2 tests, 0 failures, 0 errors
+Lab3InputTest: 4 tests, 3 failures, 1 error
+Lab4InjectionH2Test: 4 tests, 3 failures, 1 error
+Lab5AccessTest: 6 tests, 6 failures, 0 errors
+Lab6RaceH2Test: 6 tests, 5 failures, 0 errors
+Lab6RaceTest: 6 tests, 4 failures, 0 errors
+Lab7MoneyAndDataTest: 10 tests, 9 failures, 0 errors
+Lab8PropertyTest: 5 tests, 5 failures, 0 errors
+SmokeTest: 3 tests, 0 failures, 0 errors
+WebCookieTest: 1 test, 1 failure, 0 errors
+WebSecurityTest: 6 tests, 6 failures, 0 errors
 
-4. Conclusion
-The initial MiniPay baseline contains multiple failing
-security tests. No vulnerabilities were fixed during Lab 1.
-These results will be used as the initial measurement
-for comparison in subsequent labs.
+GHI CHU
+------------------------------
+Day la ket qua baseline cua phien ban v0 truoc khi sua loi.
+Khong thay doi ket qua baseline sau khi bat dau cac Lab sua loi.
+42 failures va 2 errors duoc ghi nhan de so sanh voi ket qua sau nay.

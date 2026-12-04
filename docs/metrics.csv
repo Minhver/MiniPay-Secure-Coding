@@ -1,1 +1,2 @@
-Date,Project,Tool,Total_Tests,Passed,Failed,Errors,High,Medium,Low
+﻿Date,Project,Tool,Total_Tests,Passed,Failed,Errors,High,Medium,Low
+2026-12-04,MiniPay,Maven,53,9,42,2,,,

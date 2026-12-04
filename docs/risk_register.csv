@@ -1,13 +1,13 @@
-Risk_ID,Description,Related_SR,P,T,Score,Level,Owner,Mitigation,Verification
-R01,Kẻ tấn công chiếm tài khoản và thực hiện giao dịch trái phép,SR01;SR07,3,3,9,High,Dev A,Bảo vệ mật khẩu và quản lý phiên đăng nhập,Kiểm thử xác thực
-R02,Người dùng xem lịch sử giao dịch của tài khoản khác,SR02,3,2,6,High,Dev A,Kiểm tra quyền sở hữu ở phía máy chủ,Kiểm thử phân quyền
-R03,Kẻ tấn công khai thác SQL Injection để truy cập dữ liệu,SR03,2,3,6,High,Dev B,Sử dụng truy vấn tham số hóa,Lab4InjectionH2Test
-R04,Giao dịch đồng thời làm số dư tài khoản bị sai lệch,SR04,3,3,9,High,Dev B,Sử dụng transaction và cơ chế khóa phù hợp,Lab6RaceTest
-R05,Người dùng gửi số tiền âm hoặc vượt giới hạn,SR05,3,2,6,High,Dev A,Kiểm tra miền giá trị và kiểu dữ liệu,Lab7MoneyAndDataTest
-R06,Kẻ tấn công gửi yêu cầu thay đổi trạng thái không có CSRF token,SR06,2,3,6,High,Dev C,Bật bảo vệ CSRF và kiểm tra token,WebSecurityTest
-R07,Thao tác giao dịch không được ghi nhật ký đầy đủ,SR07,2,3,6,High,Dev C,Ghi log các sự kiện quan trọng,Kiểm tra audit log
-R08,Gửi lại cùng yêu cầu làm phát sinh giao dịch trùng,SR08,3,3,9,High,Dev B,Sử dụng idempotency key và kiểm tra trùng,Kiểm thử replay request
-R09,Mật khẩu yếu hoặc bị lộ dẫn đến truy cập trái phép,SR01,2,3,6,High,Dev A,Hash mật khẩu bằng thuật toán chuyên dụng và bảo vệ thông tin xác thực,Rà soát mã và kiểm thử đăng nhập
-R10,Thông tin phiên đăng nhập bị đánh cắp hoặc tái sử dụng,SR01;SR06,2,3,6,High,Dev C,Bảo vệ cookie và vòng đời phiên,WebCookieTest
-R11,Nhật ký kiểm toán bị sửa hoặc xóa trái phép,SR07,2,3,6,High,Dev C,Giới hạn quyền sửa log và giám sát thao tác quản trị,Kiểm tra quyền truy cập log
-R12,Lỗi xử lý ngoại lệ làm lộ thông tin nội bộ,SR03;SR07,2,2,4,Medium,Dev B,Thông báo lỗi an toàn và không trả stack trace,Kiểm thử phản hồi lỗi
+Risk_ID,Description,Related_V,Related_SR,P,T,Score,Level,Owner,Mitigation,Verification
+R01,"Chiếm tài khoản quản trị qua SQL Injection và mật khẩu yếu","V05;V07;V10;V11","SR01;SR03;SR07",3,3,9,High,Dev A,"Tham số hóa SQL và băm mật khẩu an toàn. Bảo vệ phiên và kiểm soát quyền quản trị","Lab4InjectionH2Test;Lab5AccessTest"
+R02,"Người dùng xem giao dịch hoặc biên nhận của tài khoản khác","V08","SR02",3,2,6,High,Dev A,"Kiểm tra quyền sở hữu giao dịch tại máy chủ","WebSecurityTest.v08"
+R03,"Kẻ tấn công chèn mã JavaScript qua nội dung người dùng","V06","SR02;SR03",2,3,6,High,Dev B,"Mã hóa đầu ra theo ngữ cảnh và sử dụng th:text","WebSecurityTest.v06"
+R04,"Giao dịch đồng thời làm số dư sai lệch hoặc âm","V12","SR04",3,3,9,High,Dev B,"Sử dụng transaction và khóa hàng phù hợp","Lab6RaceTest;Lab6RaceH2Test"
+R05,"Gửi số tiền âm hoặc khai thác phí để chiếm đoạt giá trị","V14;V15","SR04;SR05",3,2,6,High,Dev A,"Kiểm tra miền số tiền và dùng số nguyên an toàn cho phép tính phí","Lab7MoneyAndDataTest"
+R06,"Gửi yêu cầu thay đổi trạng thái không có CSRF token","V09","SR06",2,3,6,High,Dev C,"Bật CSRF và kiểm tra token cho các yêu cầu thay đổi trạng thái","WebSecurityTest.v09"
+R07,"Giả mạo hoặc chèn dòng vào nhật ký kiểm toán","V01","SR07",2,3,6,High,Dev C,"Làm sạch dữ liệu đầu vào trước khi ghi log và bảo vệ nhật ký kiểm toán","Lab3InputTest.v01"
+R08,"Gửi lại yêu cầu hoặc duyệt giao dịch nhiều lần","V13","SR08",3,3,9,High,Dev B,"Sử dụng idempotency key và cập nhật trạng thái có điều kiện","Lab6RaceTest"
+R09,"Ghi đè tệp xuất hoặc chèn công thức độc hại vào CSV","V02;V17","SR03",2,2,4,Medium,Dev B,"Chuẩn hóa đường dẫn và trung hòa ký tự nguy hiểm trong CSV","Lab3InputTest;Lab7MoneyAndDataTest"
+R10,"Khai thác mẫu định dạng biên nhận và dữ liệu đầu vào không hợp lệ","V03;V04","SR03",2,2,4,Medium,Dev A,"Không dùng mẫu định dạng do người dùng kiểm soát và giới hạn dữ liệu đầu vào","Lab3InputTest"
+R11,"Nhập bản sao lưu không tin cậy dẫn đến thực thi hành vi không an toàn","V16","SR03",2,3,6,High,Dev B,"Dùng định dạng dữ liệu an toàn và không giải tuần tự hóa đối tượng không tin cậy","Lab7MoneyAndDataTest"
+R12,"Lộ thông tin nội bộ và tồn tại rủi ro từ cấu hình hoặc chuỗi cung ứng","V18;V19","SR03;SR07",2,2,4,Medium,Dev C,"Tắt H2 console. Ẩn stack trace và kiểm tra phụ thuộc cùng CI","Lab8PropertyTest;Lab9"
