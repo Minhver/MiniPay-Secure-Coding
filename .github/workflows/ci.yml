@@ -1,26 +1,24 @@
+@'
 name: MiniPay CI
 
 on:
   push:
-    branches: [master, main]
+    branches: [ main, master ]
   pull_request:
-    branches: [master, main]
+    branches: [ main, master ]
 
 jobs:
-  test:
+  build-and-test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout source code
-        uses: actions/checkout@v4
-
-      - name: Set up Java 17
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
-          distribution: temurin
           java-version: '17'
+          distribution: 'temurin'
           cache: maven
-
-      - name: Run Maven tests
+      - name: Run Maven Tests
+        working-directory: ./starter
         run: mvn -B test
-        working-directory: starter
+'@ | Set-Content -Path .github\workflows\ci.yml -Encoding UTF8
