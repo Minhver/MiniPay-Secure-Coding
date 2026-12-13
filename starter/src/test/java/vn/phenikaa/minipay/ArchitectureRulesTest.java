@@ -1,12 +1,13 @@
 package vn.phenikaa.minipay;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 import java.io.IOException;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.Test;
 
 /** Lab 2: quy tắc kiến trúc — lõi (model, core, store, service) không phụ thuộc Spring hay lớp web. */
@@ -35,4 +36,21 @@ class ArchitectureRulesTest {
             }
         }
     }
+
+        @Test void serviceLayerDoesNotDependOnDeliveryLayers() throws IOException {
+        for (Path p : sources("service")) {
+            String src = Files.readString(p);
+
+            assertFalse(
+                src.contains("vn.phenikaa.minipay.cli"),
+                p + " must not depend on CLI layer"
+            );
+
+            assertFalse(
+                src.contains("vn.phenikaa.minipay.web"),
+                p + " must not depend on web layer"
+            );
+        }
+    }
+
 }

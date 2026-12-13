@@ -1,0 +1,9 @@
+ID,Asset,Threat,Vulnerability,Impact,Likelihood,Risk Level,Mitigation,Status
+R01,Transaction Logs,Log injection,Không kiểm tra dữ liệu trước khi ghi log,Log giả mạo làm sai lệch thông tin kiểm toán,3,High,Kiểm tra và làm sạch dữ liệu trước khi ghi log,Planned
+R02,User Accounts,Session spoofing,Quản lý phiên đăng nhập chưa an toàn,Kẻ tấn công có thể chiếm quyền tài khoản,3,High,Sử dụng cơ chế xác thực và quản lý phiên an toàn,Planned
+R03,Transaction Data,Parameter tampering,Không kiểm tra quyền sở hữu ID và giá trị giao dịch,Giao dịch trái phép hoặc sai lệch dữ liệu,4,High,Kiểm tra quyền truy cập và xác thực dữ liệu tại Service Layer,Planned
+R04,User Information,Information disclosure,Thông báo lỗi tiết lộ thông tin nội bộ,Rò rỉ thông tin hệ thống và dữ liệu người dùng,3,Medium,Ẩn lỗi nội bộ và chỉ hiển thị thông báo an toàn,Planned
+R05,System Resources,Denial of Service,Không giới hạn kích thước dữ liệu đầu vào,Hệ thống tiêu tốn tài nguyên và ngừng phục vụ,3,High,Giới hạn đầu vào và thời gian xử lý,Planned
+R06,Admin Functions,Privilege escalation,Kiểm soát quyền truy cập chức năng quản trị chưa đầy đủ,Người dùng thường có thể thực hiện thao tác quản trị,4,High,Kiểm tra quyền tại Web Layer và Service Layer,Planned
+R07,Database,Database file loss,Phụ thuộc vào tệp H2 cục bộ,Mất hoặc hỏng dữ liệu giao dịch,2,High,Sao lưu định kỳ và kiểm tra khả năng khôi phục,Planned
+R08,Backup Files,Backup tampering,Không xác minh tính toàn vẹn tệp sao lưu,Dữ liệu bị thay đổi khi khôi phục,3,High,Kiểm soát quyền truy cập và xác minh checksum,Planned
