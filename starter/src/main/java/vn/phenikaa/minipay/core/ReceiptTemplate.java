@@ -2,12 +2,24 @@ package vn.phenikaa.minipay.core;
 
 import java.util.Map;
 
-/** v0 — V03 (CWE-134): mẫu do người dùng nhập được dùng trực tiếp làm chuỗi định dạng của String.format. */
+/**
+ * v1 — V03 (CWE-134): chuẩn hóa mẫu, giới hạn độ dài, chặn ký tự điều khiển và
+ * chỉ thay thế chỗ trống cố định.
+ */
 public final class ReceiptTemplate {
-    private ReceiptTemplate() { }
-    public static final String DEFAULT = "Giao dich %s: %s -> %s, so tien %s";   // thứ tự đối số: id, from, to, amount
+    private ReceiptTemplate() {
+    }
+
+    public static final String DEFAULT = "Giao dich ${id}: ${from} -> ${to}, so tien ${amount}";
 
     public static String render(String template, Map<String, String> values) {
-        return String.format(template, values.get("id"), values.get("from"), values.get("to"), values.get("amount"));   // V03
+        String out = Validators.canonical(template, 200, false);
+        if (values != null) {
+            out = out.replace("${id}", String.valueOf(values.getOrDefault("id", "")))
+                    .replace("${from}", String.valueOf(values.getOrDefault("from", "")))
+                    .replace("${to}", String.valueOf(values.getOrDefault("to", "")))
+                    .replace("${amount}", String.valueOf(values.getOrDefault("amount", "")));
+        }
+        return out;
     }
 }
